@@ -931,7 +931,7 @@
     </div>
   </footer>
 
-  <!-- ==================== 10. APPLICATION SUBMISSION VIDEO AT THE VERY BOTTOM OF WEBSITE ==================== -->
+  <!-- ==================== 10. APPLICATION SUBMISSION VIDEO WITH AUTO-SOUND AT THE VERY BOTTOM ==================== -->
   <section id="bottom-submission-video" class="bg-gradient-to-b from-velvet-950 to-black text-white py-12 sm:py-16 border-t-2 border-amberGold-500/50">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="bg-velvet-900/90 border-2 border-amberGold-400/60 rounded-3xl p-4 sm:p-6 shadow-2xl">
@@ -942,23 +942,15 @@
               আবেদন জমা দেওয়ার নির্দেশিকা ও বিশেষ ভিডিও
             </h2>
           </div>
-          <span class="px-3 py-1 rounded-full bg-amberGold-400/20 border border-amberGold-400/40 text-amberGold-200 text-xs font-bold">
-            অফিসিয়াল ভিডিও বার্তা
+          <span id="video-sound-indicator" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 text-xs font-bold">
+            <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
+            <span>অটো সাউন্ড সক্রিয়</span>
           </span>
         </div>
 
-        <!-- 16:9 YouTube Video Frame -->
+        <!-- 16:9 YouTube Player Container -->
         <div class="relative w-full aspect-video rounded-2xl overflow-hidden bg-black border border-white/15 shadow-inner mb-6">
-          <iframe
-            id="bottom-youtube-iframe"
-            class="w-full h-full"
-            src="https://www.youtube.com/embed/Zz_A4x22pPE?autoplay=1&mute=1&loop=1&playlist=Zz_A4x22pPE&controls=1&rel=0&playsinline=1&enablejsapi=1"
-            title="দৈনিক রাষ্ট্র বার্তা আবেদন জমা দেওয়ার ভিডিও"
-            frameborder="0"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            referrerpolicy="strict-origin-when-cross-origin"
-            allowfullscreen>
-          </iframe>
+          <div id="bottom-yt-player" class="w-full h-full"></div>
         </div>
 
         <!-- Bottom Video Apply CTA (#9) -->
@@ -1024,13 +1016,64 @@
   </div>
 
   <!-- ==================== SCRIPTS ==================== -->
+  <script src="https://www.youtube.com/iframe_api"></script>
   <script>
     lucide.createIcons();
 
     const banglaDigits = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
     const toBanglaNumber = (num) => String(num).padStart(2, '0').split('').map(d => banglaDigits[d] || d).join('');
 
-    // ==================== 1. REAL-TIME BANGLADESH CLOCK ====================
+    // ==================== 1. YOUTUBE AUTOPLAY + CONTINUOUS AUTO-UNMUTE ====================
+    let bottomPlayer = null;
+    const soundIndicator = document.getElementById('video-sound-indicator');
+
+    function forceUnmuteAndPlay() {
+      if (!bottomPlayer) return;
+      try {
+        bottomPlayer.playVideo();
+        bottomPlayer.unMute();
+        bottomPlayer.setVolume(100);
+        if (typeof bottomPlayer.isMuted === 'function' && !bottomPlayer.isMuted()) {
+          soundIndicator.innerHTML = `<i data-lucide="volume-2" class="w-3.5 h-3.5"></i><span>সাউন্ড সক্রিয় (১০০%)</span>`;
+          lucide.createIcons();
+        }
+      } catch (e) {}
+    }
+
+    window.onYouTubeIframeAPIReady = function () {
+      bottomPlayer = new YT.Player('bottom-yt-player', {
+        videoId: 'Zz_A4x22pPE',
+        playerVars: {
+          autoplay: 1,
+          mute: 1,
+          loop: 1,
+          playlist: 'Zz_A4x22pPE',
+          controls: 1,
+          rel: 0,
+          playsinline: 1
+        },
+        events: {
+          onReady: function (event) {
+            event.target.playVideo();
+            setTimeout(forceUnmuteAndPlay, 400);
+          },
+          onStateChange: function (event) {
+            if (event.data === YT.PlayerState.PLAYING) {
+              forceUnmuteAndPlay();
+            }
+          }
+        }
+      });
+    };
+
+    // Immediately unmute & play on first user touch, click, scroll, or keypress
+    ['click', 'touchstart', 'scroll', 'keydown'].forEach(evt => {
+      window.addEventListener(evt, () => {
+        forceUnmuteAndPlay();
+      }, { once: true, passive: true });
+    });
+
+    // ==================== 2. REAL-TIME BANGLADESH CLOCK ====================
     const liveBdClockEl = document.getElementById('live-bd-clock');
     function updateBangladeshTime() {
       try {
@@ -1050,7 +1093,7 @@
     updateBangladeshTime();
     setInterval(updateBangladeshTime, 1000);
 
-    // ==================== 2. CONTINUOUS RUNNING COUNTDOWN CLOCK ====================
+    // ==================== 3. CONTINUOUS RUNNING COUNTDOWN CLOCK ====================
     const hoursEl = document.getElementById('timer-hours');
     const minutesEl = document.getElementById('timer-minutes');
     const secondsEl = document.getElementById('timer-seconds');
@@ -1079,7 +1122,7 @@
     updateTopClock();
     setInterval(updateTopClock, 1000);
 
-    // ==================== 3. SCROLL REVEAL OBSERVER ====================
+    // ==================== 4. SCROLL REVEAL OBSERVER ====================
     const revealCards = document.querySelectorAll('.reveal-card');
     const revealObserver = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
@@ -1092,7 +1135,7 @@
 
     revealCards.forEach(card => revealObserver.observe(card));
 
-    // ==================== 4. MOBILE MENU ====================
+    // ==================== 5. MOBILE MENU ====================
     const mobileMenuBtn = document.getElementById('mobile-menu-btn');
     const mobileMenu = document.getElementById('mobile-menu');
     const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
@@ -1100,7 +1143,7 @@
     mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
     mobileNavLinks.forEach(link => link.addEventListener('click', () => mobileMenu.classList.add('hidden')));
 
-    // ==================== 5. 30-SECOND POPUP + AUTO-REDIRECT TO GOOGLE FORM ====================
+    // ==================== 6. 30-SECOND POPUP + AUTO-REDIRECT TO GOOGLE FORM ====================
     const FORM_URL = 'https://forms.gle/ipdv2jRRCBfCdaKb7';
     const modal = document.getElementById('recruitment-modal');
     const closeModalBtn = document.getElementById('close-modal-btn');
