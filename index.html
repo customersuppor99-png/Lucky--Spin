@@ -50,7 +50,7 @@
             serif: ['Noto Serif Bengali', 'serif'],
           },
           boxShadow: {
-            'neon-gold': '0 0 28px rgba(235, 194, 56, 0.58), 0 14px 34px rgba(212, 160, 23, 0.45)',
+            'neon-gold': '0 0 30px rgba(248, 220, 120, 0.72), 0 14px 36px rgba(212, 160, 23, 0.52)',
             'card': '0 20px 45px -14px rgba(5, 8, 20, 0.16)',
           }
         }
@@ -74,35 +74,35 @@
     .hero-broadcast {
       background-color: #050917;
       background-image:
-        radial-gradient(circle at 82% 16%, rgba(235, 194, 56, 0.25) 0%, transparent 45%),
+        radial-gradient(circle at 50% 15%, rgba(248, 220, 120, 0.28) 0%, transparent 48%),
         radial-gradient(circle at 15% 80%, rgba(37, 99, 235, 0.28) 0%, transparent 52%),
-        radial-gradient(circle at 55% 5%, rgba(16, 185, 129, 0.12) 0%, transparent 55%),
+        radial-gradient(circle at 85% 75%, rgba(212, 160, 23, 0.20) 0%, transparent 50%),
         linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
         linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
       background-size: 100% 100%, 100% 100%, 100% 100%, 42px 42px, 42px 42px;
     }
 
-    /* Continuous Lighting & Floating Apply Button */
+    /* Ultra-Bright Bouncing & Lighting Apply Button */
     .btn-apply-glow {
       position: relative;
       overflow: hidden;
-      background: linear-gradient(120deg, #D4A017 0%, #FCE38A 35%, #EBC238 65%, #B8860B 100%);
+      background: linear-gradient(120deg, #D4A017 0%, #FFF0A8 35%, #F2C94C 65%, #B8860B 100%);
       background-size: 250% auto;
       color: #050814;
-      animation: goldGradientShift 2.8s linear infinite, applyFloatGlow 2s ease-in-out infinite;
-      transition: transform 0.25s ease;
+      animation: goldGradientShift 2.5s linear infinite, superBounceGlow 1.65s ease-in-out infinite;
+      transition: transform 0.2s ease;
     }
 
     .btn-apply-glow::before {
       content: '';
       position: absolute;
       top: -50%;
-      left: -75%;
-      width: 50%;
+      left: -80%;
+      width: 55%;
       height: 200%;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.8), transparent);
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.9), transparent);
       transform: rotate(22deg);
-      animation: lightBeamSweep 2.2s ease-in-out infinite;
+      animation: lightBeamSweep 1.9s ease-in-out infinite;
     }
 
     @keyframes goldGradientShift {
@@ -112,25 +112,26 @@
     }
 
     @keyframes lightBeamSweep {
-      0% { left: -75%; }
-      60% { left: 135%; }
-      100% { left: 135%; }
+      0% { left: -80%; }
+      65% { left: 140%; }
+      100% { left: 140%; }
     }
 
-    @keyframes applyFloatGlow {
+    @keyframes superBounceGlow {
       0%, 100% {
         transform: translateY(0px) scale(1);
-        box-shadow: 0 0 20px rgba(248, 220, 120, 0.65), 0 12px 28px rgba(212, 160, 23, 0.45);
+        box-shadow: 0 0 25px rgba(255, 240, 168, 0.85), 0 0 50px rgba(212, 160, 23, 0.65), 0 0 0 0 rgba(255, 240, 168, 0.75);
       }
       50% {
-        transform: translateY(-7px) scale(1.03);
-        box-shadow: 0 0 38px rgba(252, 227, 138, 0.95), 0 18px 42px rgba(212, 160, 23, 0.72);
+        transform: translateY(-11px) scale(1.045);
+        box-shadow: 0 0 42px rgba(255, 245, 190, 1), 0 0 75px rgba(235, 194, 56, 0.9), 0 0 0 16px rgba(255, 240, 168, 0);
       }
     }
 
     .btn-apply-glow:hover {
-      transform: translateY(-4px) scale(1.04);
-      box-shadow: 0 0 44px rgba(252, 227, 138, 1), 0 20px 46px rgba(212, 160, 23, 0.85);
+      animation-play-state: paused;
+      transform: translateY(-5px) scale(1.05);
+      box-shadow: 0 0 50px rgba(255, 245, 190, 1), 0 22px 48px rgba(212, 160, 23, 0.9);
     }
 
     /* Live Ticker Scroll */
@@ -212,12 +213,12 @@
 
         <!-- Desktop Navigation -->
         <nav class="hidden lg:flex items-center gap-6 text-[15px] font-semibold text-silk-100">
-          <a href="#home" class="hover:text-amberGold-300 transition-colors">হোম & ভিডিও</a>
+          <a href="#home" class="hover:text-amberGold-300 transition-colors">হোম</a>
           <a href="#id-card-section" class="hover:text-amberGold-300 transition-colors">ID Card নমুনা</a>
           <a href="#media-law" class="hover:text-amberGold-300 transition-colors">মিডিয়া আইন ও সুরক্ষা</a>
           <a href="#benefits" class="hover:text-amberGold-300 transition-colors">সুযোগ-সুবিধা</a>
           <a href="#ai-newsroom" class="hover:text-amberGold-300 transition-colors">AI নিউজরুম</a>
-          <a href="#process" class="hover:text-amberGold-300 transition-colors">আবেদন প্রক্রিয়া</a>
+          <a href="#bottom-submission-video" class="hover:text-amberGold-300 transition-colors">আবেদন ভিডিও</a>
         </nav>
 
         <!-- Header Action Button (#1) + Mobile Menu -->
@@ -254,53 +255,38 @@
 
     <!-- Mobile Navigation -->
     <div id="mobile-menu" class="hidden lg:hidden bg-velvet-950 border-t border-amberGold-400/25 px-4 pt-3 pb-5 space-y-2">
-      <a href="#home" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-silk-100 hover:bg-velvet-800 hover:text-amberGold-300 font-medium">হোম & ভিডিও বার্তা</a>
+      <a href="#home" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-silk-100 hover:bg-velvet-800 hover:text-amberGold-300 font-medium">হোম</a>
       <a href="#id-card-section" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-silk-100 hover:bg-velvet-800 hover:text-amberGold-300 font-medium">সাংবাদিক ID Card নমুনা</a>
       <a href="#media-law" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-silk-100 hover:bg-velvet-800 hover:text-amberGold-300 font-medium">মিডিয়া আইন ও আইনি সুরক্ষা</a>
       <a href="#benefits" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-silk-100 hover:bg-velvet-800 hover:text-amberGold-300 font-medium">সাংবাদিক সুযোগ-সুবিধা</a>
       <a href="#ai-newsroom" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-silk-100 hover:bg-velvet-800 hover:text-amberGold-300 font-medium">AI নিউজরুম</a>
-      <a href="#process" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-silk-100 hover:bg-velvet-800 hover:text-amberGold-300 font-medium">আবেদন প্রক্রিয়া</a>
+      <a href="#bottom-submission-video" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-silk-100 hover:bg-velvet-800 hover:text-amberGold-300 font-medium">আবেদন জমা দেওয়ার ভিডিও</a>
     </div>
   </header>
 
-  <!-- ==================== 2. HERO SECTION WITH AUTO-PLAYING VIDEO & LIGHTING APPLY CTA ==================== -->
-  <section id="home" class="hero-broadcast text-white pt-8 pb-16 sm:pt-12 sm:pb-24 relative overflow-hidden">
+  <!-- ==================== 2. HERO SECTION WITH PROMINENT LIGHTING & BOUNCING APPLY CTA AT TOP ==================== -->
+  <section id="home" class="hero-broadcast text-white pt-10 pb-16 sm:pt-14 sm:pb-24 relative overflow-hidden">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
       
-      <!-- Top Auto-Playing YouTube Video Box -->
-      <div class="max-w-4xl mx-auto mb-8">
-        <div class="bg-velvet-800/85 backdrop-blur-md border-2 border-amberGold-400/60 rounded-3xl p-3 sm:p-4 shadow-2xl">
-          <div class="flex flex-wrap items-center justify-between gap-2 px-2 pb-3">
-            <div class="flex items-center gap-2">
-              <span class="w-2.5 h-2.5 rounded-full bg-red-500 animate-ping"></span>
-              <span class="text-amberGold-300 font-bold text-xs sm:text-sm tracking-wide">
-                দৈনিক রাষ্ট্র বার্তা — বিশেষ নিয়োগ ও পরিচিতি ভিডিও
-              </span>
-            </div>
-            <span id="audio-status-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 font-bold text-xs">
-              <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
-              <span>অটো সাউন্ড সক্রিয়</span>
-            </span>
-          </div>
-
-          <!-- 16:9 YouTube Player Container -->
-          <div class="relative w-full aspect-video rounded-2xl overflow-hidden bg-black border border-white/15 shadow-inner">
-            <div id="yt-player-container" class="w-full h-full"></div>
-          </div>
+      <!-- Prominent Glowing Spotlight Banner & Bouncing Apply CTA at the Top -->
+      <div class="max-w-4xl mx-auto text-center mb-10 bg-velvet-900/80 backdrop-blur-md border-2 border-amberGold-400/70 rounded-3xl p-6 sm:p-9 shadow-neon-gold">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-ruby-600 text-white text-xs sm:text-sm font-extrabold mb-4 shadow">
+          <span class="w-2 h-2 rounded-full bg-white animate-ping"></span>
+          <span>আবেদনের সময় শেষ হতে চলেছে!</span>
         </div>
 
-        <!-- CONTINUOUSLY LIGHTING & FLOATING APPLY BUTTON RIGHT BELOW VIDEO (#2) -->
-        <div class="mt-7 sm:mt-8 text-center">
+        <p class="text-amberGold-200 text-sm sm:text-lg font-bold mb-6 leading-relaxed">
+          শীঘ্রই আবেদন জমা দিলে সাংবাদিকতার বিশেষ সুযোগ-সুবিধা, QR-ভেরিফায়েড ID Card ও সংবাদপত্রের অ্যাকাউন্ট পাবেন!
+        </p>
+
+        <!-- ULTRA-VISIBLE LIGHTING & BOUNCING APPLY BUTTON (#2) -->
+        <div class="my-4">
           <a href="https://forms.gle/ipdv2jRRCBfCdaKb7" target="_blank" rel="noopener noreferrer"
-             class="btn-apply-glow w-full sm:w-auto inline-flex items-center justify-center gap-3.5 px-9 sm:px-12 py-4 sm:py-5 rounded-2xl font-extrabold text-xl sm:text-2xl border-2 border-amberGold-200 tracking-wide">
-            <i data-lucide="file-check-2" class="w-7 h-7 stroke-[2.6] relative z-10"></i>
+             class="btn-apply-glow w-full sm:w-auto inline-flex items-center justify-center gap-3.5 px-9 sm:px-14 py-4 sm:py-5 rounded-2xl font-extrabold text-xl sm:text-2xl border-2 border-amberGold-200 tracking-wide">
+            <i data-lucide="file-check-2" class="w-7 h-7 stroke-[2.7] relative z-10"></i>
             <span class="relative z-10">চূড়ান্ত আবেদন জমা দিন</span>
-            <i data-lucide="arrow-right-circle" class="w-6 h-6 stroke-[2.5] relative z-10"></i>
+            <i data-lucide="arrow-right-circle" class="w-6 h-6 stroke-[2.6] relative z-10"></i>
           </a>
-          <p class="text-amberGold-200 text-xs sm:text-sm font-semibold mt-3 flex items-center justify-center gap-1.5">
-            <i data-lucide="sparkles" class="w-4 h-4 text-amberGold-400"></i>
-            <span>আবেদনের সময় শেষ হতে চলেছে — শীঘ্রই আবেদন জমা দিলে সাংবাদিকতার বিশেষ সুযোগ পাবেন</span>
-          </p>
         </div>
       </div>
 
@@ -315,7 +301,7 @@
             </div>
             <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 text-xs font-bold">
               <i data-lucide="clock" class="w-3.5 h-3.5"></i>
-              <span id="live-bd-clock">বাংলাদেশ সময় লোড হচ্ছে...</span>
+              <span id="live-bd-clock">ঢাকা সময় লোড হচ্ছে...</span>
             </div>
           </div>
 
@@ -891,7 +877,7 @@
   </section>
 
   <!-- ==================== 9. FOOTER ==================== -->
-  <footer class="bg-velvet-950 text-silk-200 border-t-4 border-amberGold-400 pt-14 pb-8">
+  <footer class="bg-velvet-950 text-silk-200 border-t-4 border-amberGold-400 pt-14 pb-10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       
       <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-10 border-b border-white/10">
@@ -945,7 +931,49 @@
     </div>
   </footer>
 
-  <!-- ==================== 10. SPECIAL 30-SECOND POPUP WITH AUTO-REDIRECT ==================== -->
+  <!-- ==================== 10. APPLICATION SUBMISSION VIDEO AT THE VERY BOTTOM OF WEBSITE ==================== -->
+  <section id="bottom-submission-video" class="bg-gradient-to-b from-velvet-950 to-black text-white py-12 sm:py-16 border-t-2 border-amberGold-500/50">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="bg-velvet-900/90 border-2 border-amberGold-400/60 rounded-3xl p-4 sm:p-6 shadow-2xl">
+        <div class="flex flex-wrap items-center justify-between gap-2 px-2 pb-4">
+          <div class="flex items-center gap-2.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-red-500 animate-ping"></span>
+            <h2 class="font-heading text-lg sm:text-2xl font-extrabold text-amberGold-300">
+              আবেদন জমা দেওয়ার নির্দেশিকা ও বিশেষ ভিডিও
+            </h2>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-amberGold-400/20 border border-amberGold-400/40 text-amberGold-200 text-xs font-bold">
+            অফিসিয়াল ভিডিও বার্তা
+          </span>
+        </div>
+
+        <!-- 16:9 YouTube Video Frame -->
+        <div class="relative w-full aspect-video rounded-2xl overflow-hidden bg-black border border-white/15 shadow-inner mb-6">
+          <iframe
+            id="bottom-youtube-iframe"
+            class="w-full h-full"
+            src="https://www.youtube.com/embed/Zz_A4x22pPE?autoplay=1&mute=1&loop=1&playlist=Zz_A4x22pPE&controls=1&rel=0&playsinline=1&enablejsapi=1"
+            title="দৈনিক রাষ্ট্র বার্তা আবেদন জমা দেওয়ার ভিডিও"
+            frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen>
+          </iframe>
+        </div>
+
+        <!-- Bottom Video Apply CTA (#9) -->
+        <div class="text-center">
+          <a href="https://forms.gle/ipdv2jRRCBfCdaKb7" target="_blank" rel="noopener noreferrer"
+             class="btn-apply-glow w-full sm:w-auto inline-flex items-center justify-center gap-3 px-9 py-4 rounded-2xl font-extrabold text-lg sm:text-xl border-2 border-amberGold-200">
+            <i data-lucide="send" class="w-6 h-6 stroke-[2.6] relative z-10"></i>
+            <span class="relative z-10">এখনই আবেদন জমা দিন</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 11. SPECIAL 30-SECOND POPUP WITH AUTO-REDIRECT ==================== -->
   <div id="recruitment-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-velvet-950/85 backdrop-blur-sm">
     <div class="bg-silk-50 rounded-3xl max-w-lg w-full border-2 border-amberGold-400 shadow-2xl overflow-hidden animate-pop relative">
       
@@ -981,7 +1009,7 @@
           <span>আবেদন ফর্মে নিয়ে যাওয়া হচ্ছে: <strong id="redirect-countdown" class="text-ruby-600 font-extrabold">৫</strong> সেকেন্ড...</span>
         </div>
 
-        <!-- Modal CTA Button (#9) -->
+        <!-- Modal CTA Button (#10) -->
         <a href="https://forms.gle/ipdv2jRRCBfCdaKb7" id="modal-apply-btn"
            class="btn-apply-glow w-full inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-2xl font-extrabold text-base sm:text-lg">
           <span class="relative z-10">চূড়ান্ত আবেদন জমা দিন</span>
@@ -996,63 +1024,13 @@
   </div>
 
   <!-- ==================== SCRIPTS ==================== -->
-  <script src="https://www.youtube.com/iframe_api"></script>
   <script>
     lucide.createIcons();
 
     const banglaDigits = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
     const toBanglaNumber = (num) => String(num).padStart(2, '0').split('').map(d => banglaDigits[d] || d).join('');
 
-    // ==================== 1. YOUTUBE AUTOPLAY + AUTO UNMUTE ENGINE ====================
-    let ytPlayer = null;
-    const statusBadge = document.getElementById('audio-status-badge');
-
-    function enableVideoSound() {
-      if (!ytPlayer) return;
-      try {
-        ytPlayer.playVideo();
-        ytPlayer.unMute();
-        ytPlayer.setVolume(100);
-        if (typeof ytPlayer.isMuted === 'function' && !ytPlayer.isMuted()) {
-          statusBadge.innerHTML = `<i data-lucide="volume-2" class="w-3.5 h-3.5"></i><span>সাউন্ড সক্রিয় (১০০%)</span>`;
-          lucide.createIcons();
-        }
-      } catch (e) {}
-    }
-
-    window.onYouTubeIframeAPIReady = function () {
-      ytPlayer = new YT.Player('yt-player-container', {
-        videoId: 'Zz_A4x22pPE',
-        playerVars: {
-          autoplay: 1,
-          mute: 1,
-          loop: 1,
-          playlist: 'Zz_A4x22pPE',
-          controls: 1,
-          rel: 0,
-          playsinline: 1
-        },
-        events: {
-          onReady: function (event) {
-            event.target.playVideo();
-            setTimeout(enableVideoSound, 450);
-          },
-          onStateChange: function (event) {
-            if (event.data === YT.PlayerState.PLAYING) {
-              enableVideoSound();
-            }
-          }
-        }
-      });
-    };
-
-    ['click', 'touchstart', 'scroll', 'keydown'].forEach(evt => {
-      window.addEventListener(evt, () => {
-        enableVideoSound();
-      }, { once: true, passive: true });
-    });
-
-    // ==================== 2. REAL-TIME BANGLADESH CLOCK ====================
+    // ==================== 1. REAL-TIME BANGLADESH CLOCK ====================
     const liveBdClockEl = document.getElementById('live-bd-clock');
     function updateBangladeshTime() {
       try {
@@ -1072,7 +1050,7 @@
     updateBangladeshTime();
     setInterval(updateBangladeshTime, 1000);
 
-    // ==================== 3. CONTINUOUS RUNNING URGENCY COUNTDOWN CLOCK ====================
+    // ==================== 2. CONTINUOUS RUNNING COUNTDOWN CLOCK ====================
     const hoursEl = document.getElementById('timer-hours');
     const minutesEl = document.getElementById('timer-minutes');
     const secondsEl = document.getElementById('timer-seconds');
@@ -1101,7 +1079,7 @@
     updateTopClock();
     setInterval(updateTopClock, 1000);
 
-    // ==================== 4. SCROLL REVEAL OBSERVER ====================
+    // ==================== 3. SCROLL REVEAL OBSERVER ====================
     const revealCards = document.querySelectorAll('.reveal-card');
     const revealObserver = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
@@ -1114,7 +1092,7 @@
 
     revealCards.forEach(card => revealObserver.observe(card));
 
-    // ==================== 5. MOBILE MENU ====================
+    // ==================== 4. MOBILE MENU ====================
     const mobileMenuBtn = document.getElementById('mobile-menu-btn');
     const mobileMenu = document.getElementById('mobile-menu');
     const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
@@ -1122,7 +1100,7 @@
     mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
     mobileNavLinks.forEach(link => link.addEventListener('click', () => mobileMenu.classList.add('hidden')));
 
-    // ==================== 6. 30-SECOND POPUP + AUTO-REDIRECT TO GOOGLE FORM ====================
+    // ==================== 5. 30-SECOND POPUP + AUTO-REDIRECT TO GOOGLE FORM ====================
     const FORM_URL = 'https://forms.gle/ipdv2jRRCBfCdaKb7';
     const modal = document.getElementById('recruitment-modal');
     const closeModalBtn = document.getElementById('close-modal-btn');
